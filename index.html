@@ -36,55 +36,69 @@
   <header class="bar">
     <a class="me" href="#top">Zehou Li</a>
     <nav aria-label="Main">
+      <a href="#news">News</a>
       <a href="#research">Research</a>
       <a href="#publications">Publications</a>
       <a href="#background">Background</a>
-      <a href="#contact">Contact</a>
     </nav>
     <p class="lang"><b>English</b><a href="sv/" lang="sv" hreflang="sv" aria-label="Svenska">Sv<span>enska</span></a></p>
   </header>
 
-  <!-- ========== 首屏 ========== -->
-  <section class="hero">
-    <div class="intro">
+  <!-- ========== 封面 ========== -->
+  <div class="top">
+    <div class="name">
       <h1>Zehou Li</h1>
-      <p class="lead">Doctoral student working on thermal management and materials integration for edge AI chips.</p>
-      <div class="home">
-        <a href="https://www.chalmers.se/en/"><img src="images/chalmers-logo-white.svg" alt="Chalmers University of Technology" width="162" height="37"></a>
-        <p>Electronics Material and Systems<br>Department of Microtechnology and Nanoscience</p>
-      </div>
-      <p class="links">
-        <a href="mailto:zehou.li@chalmers.se">Email</a>
-        <a href="https://scholar.google.com/citations?user=bk3lgYcAAAAJ">Google Scholar</a>
-        <a href="https://orcid.org/0009-0001-0724-1961">ORCID</a>
-        <a href="https://www.linkedin.com/in/zehou-li-7a1643337">LinkedIn</a>
-        <a href="https://www.chalmers.se/en/persons/zehou/">Chalmers profile</a>
-      </p>
+      <p>Doctoral student working on thermal management and materials integration for edge AI chips.</p>
     </div>
-    <!-- 换照片：替换 images/zehou-li.jpg，用正方形的图 -->
-    <div class="photo"><img src="images/zehou-li.jpg" alt="Portrait of Zehou Li" width="1200" height="1200"></div>
-  </section>
+    <a href="https://www.chalmers.se/en/"><img src="images/chalmers-logo-white.svg" alt="Chalmers University of Technology" width="162" height="37"></a>
+  </div>
 
-  <!-- ========== 动态 ==========
-       加一条：复制一行 <li>…</li> 放到最上面，保留最近 4 到 6 条 -->
-  <section id="news" class="band white news">
-    <h2>News</h2>
-    <ul>
+  <div class="layout">
+
+    <!-- ========== 左侧名片 ==========
+         换照片：替换 images/zehou-li.jpg，用正方形的图 -->
+    <aside id="contact">
+      <div class="photo"><img src="images/zehou-li.jpg" alt="Portrait of Zehou Li" width="1200" height="1200"></div>
+      <div class="who">
+        <p>Electronics Material and Systems<br>Department of Microtechnology and Nanoscience</p>
+        <p class="mail"><a href="mailto:zehou.li@chalmers.se">zehou.li@chalmers.se</a></p>
+        <ul class="links">
+          <li><a href="https://scholar.google.com/citations?user=bk3lgYcAAAAJ">Google Scholar</a></li>
+          <li><a href="https://orcid.org/0009-0001-0724-1961">ORCID</a></li>
+          <li><a href="https://www.linkedin.com/in/zehou-li-7a1643337">LinkedIn</a></li>
+          <li><a href="https://www.chalmers.se/en/persons/zehou/">Chalmers profile</a></li>
+        </ul>
+        <h2>Research interests</h2>
+        <ul class="tags">
+          <li>Thermal management</li>
+          <li>Electronic packaging</li>
+          <li>Sintered interconnects</li>
+          <li>Micro-LED transfer</li>
+        </ul>
+      </div>
+    </aside>
+
+    <main>
+      <p class="about">I work on how electronic packages carry heat, hold together and get assembled. My current focus is heat dissipation for AI hardware. Before that I studied how Micro-LED chips behave during laser transfer.</p>
+
+      <!-- ========== 动态 ==========
+           加一条：复制一行 <li>…</li> 放到最上面，保留最近 4 到 6 条 -->
+      <section id="news">
+        <h2>News</h2>
+        <ul class="time">
       <li><time datetime="2026-06">Jun 2026</time><p>Started my PhD at Chalmers, in the Department of Microtechnology and Nanoscience.</p></li>
       <li><time datetime="2026-03">Mar 2026</time><p>Joined SHT Smart High Tech as a project specialist in R&amp;D.</p></li>
       <li><time datetime="2025-09">Sep 2025</time><p>Our <a href="https://doi.org/10.1007/s10854-025-15806-8">review of sintering and transient liquid phase bonding</a> was published.</p></li>
       <li><time datetime="2025-07">Jul 2025</time><p>Two journal papers came out, on <a href="https://doi.org/10.1016/j.optlastec.2025.113411">Micro-LED laser transfer</a> and <a href="https://doi.org/10.1007/s10854-025-15334-5">solder joint reliability</a>.</p></li>
-    </ul>
-  </section>
+        </ul>
+      </section>
 
-  <!-- ========== 研究 ========== -->
-  <section id="research" class="band beige">
-    <h2>Research</h2>
-    <p class="wide">I work on how electronic packages carry heat, hold together and get assembled. My current focus is heat dissipation for AI hardware. Before that I studied how Micro-LED chips behave during laser transfer.</p>
-
+      <!-- ========== 研究 ========== -->
+      <section id="research">
+        <h2>Research</h2>
     <div class="topics">
       <article>
-        <svg class="scene" viewBox="0 0 760 370" role="img" aria-label="Cross-section of a chip package. Heat flows from the AI chip up through the heat spreader into the heat sink. Below the chip are the sintered copper layer, the substrate, solder joints and the circuit board.">
+        <svg class="scene" preserveAspectRatio="xMinYMid meet" viewBox="0 0 760 370" role="img" aria-label="Cross-section of a chip package. Heat flows from the AI chip up through the heat spreader into the heat sink. Below the chip are the sintered copper layer, the substrate, solder joints and the circuit board.">
           <defs>
             <linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3318a3"/><stop offset="1" stop-color="#1b0b66"/></linearGradient>
             <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e6ddff"/><stop offset="1" stop-color="#9c8df0"/></linearGradient>
@@ -95,7 +109,7 @@
             <pattern id="grains" width="22" height="24" patternUnits="userSpaceOnUse"><rect width="22" height="24" fill="#9a4a1f"/><g fill="#e59a63"><circle cx="5" cy="6" r="5.500"/><circle cx="16" cy="5" r="5"/><circle cx="10.500" cy="14" r="5.500"/><circle cx="21" cy="15" r="4.500"/><circle cx="0" cy="15" r="4.500"/><circle cx="5" cy="22" r="4"/><circle cx="16" cy="22" r="4.500"/></g></pattern>
             <clipPath id="sink"><path d="M70 120V36h14v84h24V36h14v84h24V36h14v84h24V36h14v84h24V36h14v84h24V36h14v84h24V36h14v84h24V36h14v84h24V36h14v84h24V36h20v108H70z"/></clipPath>
           </defs>
-          <rect width="760" height="370" fill="url(#night)"/>
+          <rect width="760" height="370" fill="none"/>
           <ellipse cx="250" cy="190" rx="250" ry="180" fill="url(#glow)" opacity=".7"/>
           <g clip-path="url(#sink)"><rect x="70" y="30" width="370" height="120" fill="url(#metal)"/><ellipse cx="250" cy="150" rx="170" ry="100" fill="url(#glow)"/></g>
           <rect x="70" y="144" width="364" height="6" fill="#f7a45c"/>
@@ -120,12 +134,12 @@
       </article>
 
       <article>
-        <svg class="scene" viewBox="0 0 560 370" role="img" aria-label="Laser induced forward transfer. A laser pulse shines through a glass carrier and releases a Micro-LED chip, which drops onto a soft receiving layer.">
+        <svg class="scene" preserveAspectRatio="xMinYMid meet" viewBox="0 0 560 370" role="img" aria-label="Laser induced forward transfer. A laser pulse shines through a glass carrier and releases a Micro-LED chip, which drops onto a soft receiving layer.">
           <defs>
             <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9a5ff" stop-opacity=".25"/><stop offset="1" stop-color="#fff"/></linearGradient>
             <linearGradient id="soft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8cfff"/><stop offset="1" stop-color="#8d7be8"/></linearGradient>
           </defs>
-          <rect width="560" height="370" fill="url(#night)"/>
+          <rect width="560" height="370" fill="none"/>
           <ellipse cx="161" cy="118" rx="120" ry="80" fill="url(#glow)" opacity=".8"/>
           <path d="M132 0h58l-14 110h-30z" fill="url(#beam)"/>
           <rect x="0" y="82" width="318" height="28" fill="#e6ddff" opacity=".38"/><path d="M0 82h318v3H0z" fill="#fff" opacity=".8"/>
@@ -144,12 +158,11 @@
         <p>This is the topic of my three first-author papers from Harbin University of Science and Technology.</p>
       </article>
     </div>
-  </section>
 
-  <!-- ========== 项目 ========== -->
-  <section class="band deep project">
+        <!-- 项目 -->
+        <article class="project">
     <div>
-      <h2>CERBERUS</h2>
+      <h3>CERBERUS</h3>
       <p>Edge AI through in-memory computing based on 2D materials</p>
     </div>
     <div>
@@ -164,14 +177,14 @@
         <a href="https://cordis.europa.eu/project/id/101223271">CORDIS</a>
       </p>
     </div>
-  </section>
+        </article>
+      </section>
 
-  <!-- ========== 论文 ==========
-       加论文：复制一整段 <li>…</li>。自己的名字用 <b> 包起来，class="gist" 是一句话说明。
-       配图可以是 <svg>，也可以换成 <img class="thumb" src="images/文件名.jpg" alt="…"> -->
-  <section id="publications" class="band white">
-    <h2>Publications</h2>
-
+      <!-- ========== 论文 ==========
+           加论文：复制一整段 <li>…</li>。自己的名字用 <b> 包起来，class="gist" 是一句话说明。
+           配图可以是 <svg>，也可以换成 <img class="thumb" src="images/文件名.jpg" alt="…"> -->
+      <section id="publications">
+        <h2>Publications</h2>
     <h3>Journal articles</h3>
     <ol class="pubs">
       <li>
@@ -181,6 +194,15 @@
           <p class="gist">Studies how a typical Micro-LED chip moves when a laser transfers it to its new position.</p>
           <p><b>Zehou Li</b>, Jun Wang, Liangzheng Ji, Jing Zhang, Yang Liu</p>
           <p><em>Optics &amp; Laser Technology</em>, vol. 192, article 113411, 2025</p>
+          <div class="acts"><a href="https://doi.org/10.1016/j.optlastec.2025.113411">DOI</a><details><summary>BibTeX</summary><pre lang="en">@article{li2025dynamic,
+  author    = {Li, Zehou and Wang, Jun and Ji, Liangzheng and Zhang, Jing and Liu, Yang},
+  title     = {{A case study: dynamic behavior of a typical Micro-LED chips during laser induced forward transfer process}},
+  journal   = {Optics \&amp; Laser Technology},
+  volume    = {192},
+  pages     = {113411},
+  year      = {2025},
+  doi       = {10.1016/j.optlastec.2025.113411}
+}</pre></details></div>
         </div>
       </li>
       <li>
@@ -190,6 +212,15 @@
           <p class="gist">A review of joints for power modules that run hot. It compares sintered silver, copper and nickel with transient liquid phase bonding.</p>
           <p>Kai Cao, Jianhao Wang, <b>Zehou Li</b>, Jing Zhang, Yang Liu</p>
           <p><em>Journal of Materials Science: Materials in Electronics</em>, vol. 36, article 1767, 2025</p>
+          <div class="acts"><a href="https://doi.org/10.1007/s10854-025-15806-8">DOI</a><details><summary>BibTeX</summary><pre lang="en">@article{cao2025packaging,
+  author    = {Cao, Kai and Wang, Jianhao and Li, Zehou and Zhang, Jing and Liu, Yang},
+  title     = {{High-temperature electronic packaging for power modules: advances in sintering and transient liquid phase bonding technologies}},
+  journal   = {Journal of Materials Science: Materials in Electronics},
+  volume    = {36},
+  pages     = {1767},
+  year      = {2025},
+  doi       = {10.1007/s10854-025-15806-8}
+}</pre></details></div>
         </div>
       </li>
       <li>
@@ -199,6 +230,15 @@
           <p class="gist">Links the bending of a vibrating circuit board to the stress in its solder joints. Joints under the chip corners carry the highest stress.</p>
           <p>Jun Wang, Liwei Guo, <b>Zehou Li</b>, Xuening Jiang, Tianqi Xue, Jicun Lu, Yang Liu</p>
           <p><em>Journal of Materials Science: Materials in Electronics</em>, vol. 36, article 1338, 2025</p>
+          <div class="acts"><a href="https://doi.org/10.1007/s10854-025-15334-5">DOI</a><details><summary>BibTeX</summary><pre lang="en">@article{wang2025pcb,
+  author    = {Wang, Jun and Guo, Liwei and Li, Zehou and Jiang, Xuening and Xue, Tianqi and Lu, Jicun and Liu, Yang},
+  title     = {{Correlation analysis of PCB strain and solder joint stress for board-level packaging reliability under variable acceleration loads}},
+  journal   = {Journal of Materials Science: Materials in Electronics},
+  volume    = {36},
+  pages     = {1338},
+  year      = {2025},
+  doi       = {10.1007/s10854-025-15334-5}
+}</pre></details></div>
         </div>
       </li>
     </ol>
@@ -212,6 +252,13 @@
           <p class="gist">Compares two soft layers that catch transferred chips. The more viscous one kept chips within 0.4&nbsp;µm of their target, while on the other they flipped over.</p>
           <p><b>Zehou Li</b>, Liangzheng Ji, Xin Wang, Jun Wang, Jing Zhang, Fenglian Sun, Yang Liu</p>
           <p><em>EuroSimE 2025</em>, 26th International Conference on Thermal, Mechanical and Multi-Physics Simulation and Experiments in Microelectronics and Microsystems</p>
+          <div class="acts"><a href="https://doi.org/10.1109/EuroSimE65125.2025.11006570">DOI</a><details><summary>BibTeX</summary><pre lang="en">@inproceedings{li2025rheological,
+  author    = {Li, Zehou and Ji, Liangzheng and Wang, Xin and Wang, Jun and Zhang, Jing and Sun, Fenglian and Liu, Yang},
+  title     = {{Rheological analysis and numerical modeling of viscoelastic buffer receiving layer for Micro-LED laser mass transfer}},
+  booktitle = {26th International Conference on Thermal, Mechanical and Multi-Physics Simulation and Experiments in Microelectronics and Microsystems (EuroSimE)},
+  year      = {2025},
+  doi       = {10.1109/EuroSimE65125.2025.11006570}
+}</pre></details></div>
         </div>
       </li>
       <li>
@@ -221,14 +268,21 @@
           <p class="gist">Predicts how deep an impact sinks into a silicone layer. The simulation follows the measured depths from 5 to 20 m/s.</p>
           <p><b>Zehou Li</b>, Liangzheng Ji, Xin Wang, Zaihuan Li, Yang Liu, Jing Zhang</p>
           <p><em>ICEPT 2024</em>, 25th International Conference on Electronic Packaging Technology</p>
+          <div class="acts"><a href="https://doi.org/10.1109/ICEPT63120.2024.10668468">DOI</a><details><summary>BibTeX</summary><pre lang="en">@inproceedings{li2024silicone,
+  author    = {Li, Zehou and Ji, Liangzheng and Wang, Xin and Li, Zaihuan and Liu, Yang and Zhang, Jing},
+  title     = {{Numerical modeling and validation of silicone-type receiving layer for Micro-LED laser-based mass transfer}},
+  booktitle = {25th International Conference on Electronic Packaging Technology (ICEPT)},
+  year      = {2024},
+  doi       = {10.1109/ICEPT63120.2024.10668468}
+}</pre></details></div>
         </div>
       </li>
     </ol>
-  </section>
+      </section>
 
-  <!-- ========== 经历 ========== -->
-  <section id="background" class="band beige">
-    <h2>Background</h2>
+      <!-- ========== 经历 ========== -->
+      <section id="background">
+        <h2>Background</h2>
     <div class="cv">
       <div>
         <h3>Education</h3>
@@ -245,19 +299,14 @@
         </ul>
       </div>
     </div>
-  </section>
+      </section>
+    </main>
+  </div>
 
-  <!-- ========== 联系方式 ========== -->
-  <footer id="contact" class="band purple">
-    <div>
-      <h2>Contact</h2>
-      <a class="mail" href="mailto:zehou.li@chalmers.se">zehou.li@chalmers.se</a>
-      <p>Department of Microtechnology and Nanoscience<br>Chalmers University of Technology<br>SE-412 96 Gothenburg, Sweden</p>
-    </div>
-    <div class="sign">
-      <a href="https://www.chalmers.se/en/persons/zehou/"><img src="images/chalmers-logo-white.svg" alt="My profile at Chalmers University of Technology" width="162" height="37" loading="lazy"></a>
-      <p>Personal homepage, not an official Chalmers site.<br>Last updated December 2026.</p>
-    </div>
+  <footer>
+    <img src="images/chalmers-logo-white.svg" alt="Chalmers University of Technology" width="162" height="37" loading="lazy">
+    <p>Department of Microtechnology and Nanoscience<br>Chalmers University of Technology<br>SE-412 96 Gothenburg, Sweden</p>
+    <p>Personal homepage, not an official Chalmers site.<br>Last updated December 2026.</p>
   </footer>
 
   <script src="js/main.js"></script>
