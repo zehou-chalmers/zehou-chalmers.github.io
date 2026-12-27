@@ -1,0 +1,133 @@
+@font-face {
+  font-family: Figtree;
+  src: url("../fonts/figtree.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+/* ===== 颜色：取自 Chalmers 2026 年新视觉形象（chalmers.se） ===== */
+:root {
+  color-scheme: light;
+  --purple: #472dbe;
+  --bright: #6746eb;
+  --deep: #241078;
+  --lilac: #e6ddff;
+  --beige: #f0ede6;
+  --line: #cfc8ba;
+  --ink: #222;
+  --soft: #55514a;
+  --cut: 34px;   /* 斜切角的大小 */
+}
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body { margin: 0; background: #fff; color: var(--ink); font: 17px/1.6 Figtree, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; overflow-x: clip; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--bright); outline-offset: 3px; }
+.bar :focus-visible, .hero :focus-visible, .deep :focus-visible, .purple :focus-visible { outline-color: #fff; }
+
+h2 { font-size: clamp(34px, 4.400vw, 52px); line-height: 1.05; font-weight: 600; letter-spacing: -.02em; }
+h3 { font-size: 23px; line-height: 1.25; font-weight: 600; }
+
+/* ===== 顶部导航 ===== */
+.bar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; height: 60px; padding-inline: max(5vw, 16px, (100vw - 1240px) / 2); background: var(--purple); color: #fff; }
+.bar a { display: inline-flex; align-items: center; height: 60px; text-decoration: none; }
+.me { font-weight: 700; font-size: 19px; }
+.bar nav { display: flex; gap: 30px; }
+.bar nav a { border-block: 3px solid transparent; }
+.bar nav a:hover, .bar nav a.on { border-bottom-color: #fff; }
+
+/* ===== 首屏 ===== */
+.hero { position: relative; display: grid; grid-template-columns: 55fr 45fr; min-height: min(620px, calc(100vh - 60px)); background: var(--purple); color: #fff; overflow: hidden; }
+.intro { display: flex; flex-direction: column; justify-content: center; padding: 48px 0 56px max(5vw, 16px, (100vw - 1240px) / 2); }
+h1 { font-size: clamp(60px, 9.500vw, 128px); line-height: .95; font-weight: 600; letter-spacing: -.045em; }
+.lead { max-width: 25em; margin-top: 26px; font-size: clamp(19px, 1.900vw, 24px); line-height: 1.4; }
+.home { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 36px; }
+.home img { width: 172px; height: auto; }
+.intro { position: relative; z-index: 1; }
+.home p { padding-left: 26px; border-left: 1px solid rgb(255 255 255 / .45); font-size: 15px; line-height: 1.5; }
+.links { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-top: 30px; font-weight: 600; }
+.links a { padding-block: 9px; }
+
+/* 照片：左边沿 Chalmers 的“A”一样前倾，后面垫一条亮紫色斜带 */
+.photo { position: relative; }
+.photo::before { content: ""; position: absolute; inset: 0 0 0 -14%; background: var(--bright); clip-path: polygon(29.82% 0, 100% 0, 100% 100%, 0 100%); }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; clip-path: polygon(34% 0, 100% 0, 100% 100%, 0 100%); }
+
+/* ===== 通栏区块 ===== */
+.band { padding: clamp(52px, 7vw, 96px) max(5vw, 16px, (100vw - 1240px) / 2); }
+.beige { background: var(--beige); }
+.white { background: #fff; }
+.deep { background: var(--deep); color: #fff; }
+.purple { background: var(--purple); color: #fff; }
+.wide { max-width: 40em; margin-top: 20px; font-size: 20px; line-height: 1.5; }
+
+/* ===== 研究插图 ===== */
+.topics { display: grid; grid-template-columns: 760fr 560fr; gap: 40px 28px; margin-top: 44px; }
+.topics h3 { margin: 24px 0 10px; }
+.topics p { max-width: 36em; }
+.topics p + p { margin-top: 10px; color: var(--soft); }
+.scene { width: 100%; height: auto; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut) * 1.600), calc(100% - var(--cut)) 100%, 0 100%); }
+.names text { font: 500 19px Figtree, "Segoe UI", sans-serif; }
+
+/* ===== 项目 ===== */
+.project { display: grid; grid-template-columns: 5fr 7fr; gap: 28px 60px; }
+.project h2 + p { max-width: 20em; margin-top: 16px; font-size: 20px; line-height: 1.4; color: var(--lilac); }
+.project div + div > p:first-child { font-size: 20px; line-height: 1.5; }
+dl { display: grid; grid-template-columns: 6em 1fr; gap: 8px 16px; margin-top: 26px; }
+dt { color: var(--lilac); }
+.project .links { margin-top: 18px; }
+
+/* ===== 论文 ===== */
+#publications h3 { margin-top: 48px; padding-bottom: 14px; border-bottom: 3px solid var(--purple); color: var(--purple); }
+.pubs li { padding: 24px 0; border-bottom: 1px solid var(--line); }
+.pubs a { display: block; max-width: 46em; margin-bottom: 8px; font-size: 20px; line-height: 1.35; font-weight: 600; text-decoration: none; }
+.pubs a:hover { color: var(--purple); text-decoration: underline; }
+.pubs p { max-width: 62em; color: var(--soft); }
+.pubs b { color: var(--purple); font-weight: 700; }
+.pubs em { color: var(--ink); }
+
+/* ===== 经历 ===== */
+.cv { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 60px; margin-top: 40px; }
+.cv li { padding: 20px 0; border-top: 1px solid var(--line); }
+.cv h3 { margin-bottom: 16px; color: var(--purple); }
+.cv time { display: block; color: var(--soft); font-variant-numeric: tabular-nums; }
+.cv strong { display: block; font-size: 20px; line-height: 1.4; font-weight: 600; }
+
+/* ===== 页脚 ===== */
+footer { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 44px 60px; }
+.mail { display: inline-block; margin: 18px 0 20px; font-size: clamp(22px, 3vw, 34px); font-weight: 500; overflow-wrap: anywhere; }
+.sign p { margin-top: 18px; font-size: 15px; color: var(--lilac); }
+
+/* ===== 平板、手机 ===== */
+@media (max-width: 1040px) {
+  .hero { grid-template-columns: 60fr 40fr; min-height: 540px; }
+  .home p { padding-left: 0; border-left: 0; }
+  .intro .links { column-gap: 18px; }
+}
+
+@media (max-width: 860px) {
+  .topics, .project, .cv, footer { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 680px) {
+  .bar .me { display: none; }
+  .bar nav { flex: 1; justify-content: space-between; gap: 8px; font-size: 15px; }
+  .hero { grid-template-columns: 1fr; min-height: 0; }
+  .photo { order: -1; height: 330px; }
+  .photo::before { left: 0; clip-path: polygon(0 0, 100% 0, 100% 66%, 0 100%); }
+  .photo img { height: 100%; object-position: 50% 12%; clip-path: polygon(0 0, 100% 0, 100% 58%, 0 92%); }
+  .intro { padding: 16px 16px 40px; }
+  .home { margin-top: 28px; }
+  .links { margin-top: 20px; }
+  .names text { font-size: 27px; }
+  :root { --cut: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
