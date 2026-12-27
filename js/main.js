@@ -1,6 +1,7 @@
 // 滚动时在导航里标出当前栏目
 const links = [...document.querySelectorAll('.bar nav a')];
 const parts = links.map(a => document.querySelector(a.hash));
+const lang = document.querySelector('.lang a');   // 切换语言时停在同一个栏目
 
 function mark() {
   const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
@@ -8,6 +9,7 @@ function mark() {
   parts.forEach((el, i) => { if (el.getBoundingClientRect().top < innerHeight * 0.35) now = i; });
   if (atEnd) now = links.length - 1;
   links.forEach((a, i) => a.classList.toggle('on', i === now));
+  lang.hash = now < 0 ? '' : links[now].hash;
 }
 
 addEventListener('scroll', mark, { passive: true });
