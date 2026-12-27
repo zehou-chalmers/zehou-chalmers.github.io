@@ -11,7 +11,6 @@
   --accent-fill: #0071e3;     /* 主按钮 */
   --accent-text: #0066cc;     /* 链接 */
   --fill-2: #e8e8ed;          /* 小按钮 */
-  --logo-bg: transparent;
   --glass-bg: rgb(255 255 255 / .8);
   --glass-on: rgb(0 0 0 / .09);
   --glass-border: rgb(255 255 255 / .6);
@@ -30,7 +29,6 @@
     --accent: #0a84ff;
     --accent-text: #4da3ff;
     --fill-2: #2c2c2e;
-    --logo-bg: #e8e8ed;       /* 深色模式下给 logo 垫一块浅色 */
     --glass-bg: rgb(44 44 46 / .78);
     --glass-on: rgb(255 255 255 / .16);
     --glass-border: rgb(255 255 255 / .14);
@@ -120,7 +118,7 @@ time { color: var(--label-2); font-size: .9375rem; }
 .names text { fill: currentColor; font: 500 17px var(--text); }
 
 #projects .tile { grid-row: span 6; }
-.mark { display: flex; align-items: center; justify-self: start; min-height: 92px; margin: 0 0 22px; padding: 0; border-radius: 16px; background: var(--logo-bg); }
+.mark { display: flex; align-items: center; justify-self: start; min-height: 92px; margin: 0 0 22px; }
 .mark img { width: 218px; height: auto; }
 .mark img[src*="h-dini"] { width: 132px; }
 .project .sub { margin: 6px 0 14px; color: var(--label); font-weight: 600; }
@@ -161,7 +159,7 @@ pre { margin-top: 14px; padding: 16px 18px; border-radius: 14px; background: var
 .cv time { font-size: 1.0625rem; }
 .cv li p { color: var(--label-2); }
 .cv strong { display: block; color: var(--label); font-weight: 600; }
-.firm { display: grid; place-items: center; min-height: 44px; border-radius: 12px; background: var(--logo-bg); }
+.firm { display: grid; place-items: center; min-height: 44px; }
 .firm img { width: auto; height: 22px; }
 .firm img[src*="heraeus"] { height: 18px; }
 
@@ -227,8 +225,9 @@ footer p + p { margin-top: 4px; }
 
 /* ===== 系统辅助功能设置 ===== */
 @media (prefers-color-scheme: dark) {
-  .mark { padding: 14px 20px; }
-  .firm { padding-inline: 14px; }
+  /* logo 不垫底色：单色的变成浅色，彩色的 CERBERUS 保留色相、只调亮 */
+  .mark img, .firm img { filter: brightness(0) invert(.96); }
+  .mark img[src*="cerberus"] { filter: brightness(1.7) saturate(.58); }
 }
 @media (prefers-reduced-transparency: reduce) {
   .glass, .on-dark .glass { --glass-bg: var(--bg-elevated); color: var(--label); -webkit-backdrop-filter: none; backdrop-filter: none; }
