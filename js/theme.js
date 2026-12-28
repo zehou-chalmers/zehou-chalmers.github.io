@@ -1,6 +1,7 @@
 // 白天用浅色，日落后用深色，日出再变回浅色。
 // 不请求定位：按访客电脑的时区取一个代表城市（纬度 经度），算出此刻太阳的高度。
 // 想直接看某一种：在网址后面加 ?mode=day 或 ?mode=night
+// 动效跟随系统的“动画效果”设置；系统关了动画但想看动效，加 ?motion=on
 (() => {
   const cities = {
     Europe: 'Stockholm 57.7 12,Berlin 52.5 13.4,Oslo 59.9 10.8,Copenhagen 55.7 12.6,Helsinki 60.2 25,London 51.5 -.1,Dublin 53.3 -6.3,Lisbon 38.7 -9.1,Madrid 40.4 -3.7,Paris 48.9 2.3,Brussels 50.8 4.3,Amsterdam 52.4 4.9,Luxembourg 49.6 6.1,Zurich 47.4 8.5,Rome 41.9 12.5,Vienna 48.2 16.3,Prague 50.1 14.4,Bratislava 48.2 17.1,Budapest 47.5 19.1,Warsaw 52.2 21,Ljubljana 46.1 14.5,Zagreb 45.8 16,Sarajevo 43.9 18.4,Belgrade 44.8 20.5,Skopje 42 21.4,Tirane 41.3 19.8,Athens 38 23.7,Sofia 42.7 23.3,Bucharest 44.4 26.1,Chisinau 47 28.8,Kiev 50.4 30.5,Kyiv 50.4 30.5,Minsk 53.9 27.6,Vilnius 54.7 25.3,Riga 57 24.1,Tallinn 59.4 24.8,Moscow 55.8 37.6,Istanbul 41 29,Malta 35.9 14.5',
@@ -34,11 +35,20 @@
     return Math.sin(lat * R) * Math.sin(dec) + Math.cos(lat * R) * Math.cos(dec) * Math.cos(hour) < Math.sin(-.833 * R);
   }
 
-  const [lat, lon] = place(), forced = new URLSearchParams(location.search).get('mode');
+  const [lat, lon] = place(), query = new URLSearchParams(location.search), forced = query.get('mode');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const motion = () => document.documentElement.dataset.motion = query.get('motion') === 'on' || !calm.matches ? 'on' : 'off';
+  motion(); calm.addEventListener('change', motion);
   function apply() {
     const night = forced === 'night' || (forced !== 'day' && isNight(Date.now(), lat, lon));
-    document.documentElement.dataset.theme = night ? 'night' : 'day';
-    document.querySelector('meta[name="theme-color"]').content = night ? '#1d1d1f' : '#c9dded';   // 手机浏览器顶栏的颜色
+    const root = document.documentElement, next = night ? 'night' : 'day';
+    if (root.dataset.theme === next) return;
+    const set = () => {
+      root.dataset.theme = next;
+      document.querySelector('meta[name="theme-color"]').content = night ? '#1d1d1f' : '#c9dded';   // 手机浏览器顶栏的颜色
+    };
+    // 页面开着时遇到日出日落，整页柔和地过渡；刚打开时直接显示
+    if (root.dataset.theme && document.startViewTransition && root.dataset.motion === 'on') document.startViewTransition(set); else set();
   }
   apply();
   setInterval(apply, 60000);   // 页面一直开着，到点也会切换
