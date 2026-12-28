@@ -191,6 +191,51 @@ footer li a { display: flex; align-items: center; justify-content: space-between
 footer li a::after { content: "\203a"; content: "\203a" / ""; color: var(--label-2); font-size: 1.5em; line-height: 1; translate: 0 -.06em; }
 .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 32px; padding: 26px 0 36px; color: var(--label-2); font-size: .8125rem; }
 
+/* ===== 动效和互动，配合 js/motion.js ===== */
+.play { display: flex; align-items: center; gap: 16px; margin-top: 18px; color: var(--label-2); font-size: .9375rem; font-variant-numeric: tabular-nums; }
+#research .tile:has(.play) { grid-row: span 5; }
+.play button, .copy { position: relative; padding: 5px 15px; border: 0; border-radius: 16px; background: var(--fill-2); color: var(--accent-text); font: 500 .9375rem/22px var(--text); cursor: pointer; }
+.play button::after, .copy::after { content: ""; position: absolute; inset: -6px -5px; }
+@media (hover: hover) { .play button:hover:enabled, .copy:hover { background: var(--accent-fill); color: #fff; } }   /* 触屏上点完不会一直停在蓝色 */
+.play button:active, .copy:active { transform: scale(.97); opacity: .85; }
+.play button:disabled { opacity: .5; cursor: default; }
+/* 芯片封装 */
+[data-l], .art .lead, .art .names text { transition: transform .9s cubic-bezier(.32, .72, 0, 1) calc(var(--i, 0) * 35ms), opacity .25s; }
+.glow, .rise { pointer-events: none; }
+.glow { transition: opacity .6s; }
+.rise { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .7s cubic-bezier(.32, .72, 0, 1) .55s, opacity .4s .55s; }
+.shut [data-l] { transform: translateY(var(--dy)); }
+.shut .glow { opacity: .3; }
+.shut .rise { transform: scaleY(0); opacity: 0; transition-duration: .2s; transition-delay: 0s; }
+.art.shut .lead, .art.shut .names text { opacity: 0; }
+.art:not(.shut) :is(.lead, .names text) { transition-delay: .3s; }
+.art.pick :is(.lead, .names text) { transition-delay: 0s; }
+.art.pick :is([data-l], .lead, .names text):not(.on), .pick .rise { opacity: .22; }
+.pick .rise { transition-delay: 0s; }
+.art.still * { transition: none !important; }
+/* 激光转移 */
+[data-chip] { cursor: pointer; }
+.art ellipse { transform-box: fill-box; transform-origin: center; }
+.art .gone { opacity: 0; }
+/* 导航的滑动底色 */
+nav.glass { position: relative; }
+.lens { position: absolute; left: 0; top: 4px; bottom: 4px; z-index: -1; border-radius: 18px; background: var(--glass-on); opacity: 0; transition: transform .35s cubic-bezier(.32, .72, 0, 1), width .35s cubic-bezier(.32, .72, 0, 1), opacity .2s; }
+nav.has-lens a[aria-current]::before { background: none; }
+/* 复制 */
+details { position: relative; }
+.copy { position: absolute; top: 0; }
+footer dd:has(.copy-mail) { display: flex; align-items: center; justify-content: space-between; }
+.copy-mail { display: grid; place-items: center; flex: none; width: 44px; height: 44px; margin: -4px -12px -4px 0; padding: 0; border: 0; border-radius: 22px; background: none; color: var(--label-2); cursor: pointer; }
+.copy-mail:hover { color: var(--accent-text); }
+.copy-mail svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.copy-mail .tick { stroke-dasharray: 22; stroke-dashoffset: 22; transition: stroke-dashoffset .25s; }
+.copy-mail .two { transition: opacity .15s; }
+.copy-mail.done { color: var(--accent-text); }
+.copy-mail.done .two { opacity: 0; }
+.copy-mail.done .tick { stroke-dashoffset: 0; }
+.copy-mail span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 1s; }
+
 /* ===== 平板、手机 ===== */
 @media (max-width: 1040px) {
   .hero { grid-template-columns: 1fr 340px; gap: 20px; --glow-w: 520px; --glow-x: calc(100% - var(--side) - 170px); }
@@ -219,6 +264,8 @@ footer li a::after { content: "\203a"; content: "\203a" / ""; color: var(--label
   nav.glass { position: fixed; left: 50%; bottom: calc(10px + env(safe-area-inset-bottom)); translate: -50%; width: min(94vw, 440px); height: 58px; padding: 4px; border-radius: 29px; }
   nav.glass a { flex: 1 1 auto; flex-direction: column; justify-content: center; gap: 2px; height: 50px; padding: 0; font-size: 11px; line-height: 1.2; }
   nav a::before { inset: 0; border-radius: 25px; }
+  .lens { border-radius: 25px; }
+  .copy-mail { display: none; }   /* 手机上直接点邮箱就能写信 */
   .art { width: calc(100% + 24px); max-width: none; margin-inline: -14px -10px; }
   .names text { font-size: 19px; }
   nav svg { display: block; width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.700; stroke-linecap: round; stroke-linejoin: round; }
@@ -256,12 +303,9 @@ footer li a::after { content: "\203a"; content: "\203a" / ""; color: var(--label
 @media (prefers-reduced-transparency: reduce) {
   .glass { --glass-bg: var(--bg-elevated); color: var(--label); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .intro, .portrait { animation: rise .6s cubic-bezier(.32, .72, 0, 1) both; }
-  .portrait { animation-delay: .1s; }
-  @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  * { transition: none !important; }
-}
+/* 动效开关由 js/theme.js 按系统设置写在 <html data-motion> 上 */
+[data-motion="on"] :is(.intro, .portrait) { animation: rise .6s cubic-bezier(.32, .72, 0, 1) both; }
+[data-motion="on"] .portrait { animation-delay: .1s; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+html:not([data-motion="on"]) { scroll-behavior: auto; }
+html:not([data-motion="on"]) :is(*, *::before, *::after) { transition: none !important; }
